@@ -205,7 +205,7 @@ request_redundant(struct interface *ifp,
     if(request->ifp != NULL && request->ifp != ifp)
         return 0;
 
-    if(request->max > 0)
+    if(request->delay > 0 && request->max > 0)
         /* Will be resent. */
         return 1;
 
