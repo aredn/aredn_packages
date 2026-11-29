@@ -27,6 +27,7 @@ define Package/babel/install
 	$(INSTALL_DIR) $(1)/etc/hotplug.d/iface/
 	$(INSTALL_DIR) $(1)/etc/init.d/
 	$(INSTALL_DIR) $(1)/etc/state/
+	$(INSTALL_DIR) $(1)/etc/config.mesh/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/babeld $(1)/usr/sbin/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/babeld_wrapper $(1)/usr/sbin/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/utils/babel-ctl $(1)/usr/sbin/
@@ -35,6 +36,7 @@ define Package/babel/install
 	$(INSTALL_BIN) ./files/babel.init $(1)/etc/init.d/babel
 	$(INSTALL_CONF) ./files/babel.mesh $(1)/etc/config.mesh/babel
 	$(INSTALL_BIN) ./files/babel.hotplug $(1)/etc/hotplug.d/iface/12-babel
+	$(INSTALL_CONF) ./files/babel.firewall $(1)/etc/config.mesh/firewall.d/50-babel.fw
 endef
 
 define Build/Prepare

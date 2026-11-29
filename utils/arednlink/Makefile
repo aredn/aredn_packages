@@ -22,10 +22,12 @@ endef
 define Package/arednlink/install
 	$(INSTALL_DIR) $(1)/usr/local/bin/
 	$(INSTALL_DIR) $(1)/etc/init.d/
+	$(INSTALL_DIR) $(1)/etc/config.mesh/
 	$(INSTALL_BIN) ./files/arednlink $(1)/usr/local/bin/
 	$(INSTALL_BIN) ./files/arednlink-ctl $(1)/usr/local/bin/
 	$(INSTALL_BIN) ./files/arednlink-dump $(1)/usr/local/bin/
 	$(INSTALL_BIN) ./files/arednlink.init $(1)/etc/init.d/arednlink
+	$(INSTALL_CONF) ./files/arednlink.firewall $(1)/etc/config.mesh/firewall.d/55-arednlink.fw
 endef
 
 define Build/Compile
