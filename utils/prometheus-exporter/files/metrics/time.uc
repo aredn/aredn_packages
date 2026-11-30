@@ -34,3 +34,6 @@
 print("# HELP node_time_seconds System time in seconds since epoch (1970).\n");
 print("# TYPE node_time_seconds gauge\n");
 print("node_time_seconds ", clock()[0], "\n");
+print("# HELP node_uptime_seconds System time in seconds since boot.\n");
+print("# TYPE node_uptime_seconds gauge\n");
+print("node_uptime_seconds ", clock(true)[0], "\n");
