@@ -37,6 +37,7 @@ let DEBUG = false;
 import * as fs from "fs";
 import * as socket from "socket";
 import * as uci from "uci";
+import * as ubus from "ubus";
 import * as babel from "aredn.babel";
 
 //
@@ -208,6 +209,7 @@ let channelId = 1;
 let exiting = false;
 const poller = { fn: null, len: -1 };
 const netmodes = {};
+const bus = ubus.connect();
 
 //
 // Compare two addresses and select the best/highest one.
@@ -1216,6 +1218,7 @@ function routeProcess(event) {
         if (pendingremove[ip] < now) {
             for (let r = 0; r < length(resources); r++) {
                 resourceRemove(resources[r], ip);
+                bus.event("aredn.arednlink.resource", { changed: resources[r].name });
             }
             delete pendingremove[ip];
         }
@@ -1272,12 +1275,17 @@ function flushProcess(event) {
     for (let r = 0; r < length(resources); r++) {
         const resource = resources[r];
         const cache = resource.cache ?? {};
+        let updated = false;
         for (let name in cache) {
             const entry = cache[name];
             if (entry.dirty) {
                 entry.dirty = false;
                 resourceUpdate(resource, entry.hash);
+                updated = true;
             }
+        }
+        if (updated) {
+            bus.event("aredn.arednlink.resource", { updated: resource.name });
         }
     }
 
@@ -1332,6 +1340,7 @@ signal("SIGTERM", _ => exiting = true);
 for (let r = 0; r < length(resources); r++) {
     system(`/bin/mkdir -p ${resources[r].dir}`);
     system(`/bin/rm -f ${resources[r].dir}*`);
+    bus.event("aredn.arednlink.resource", { removed: resources[r].name });
 }
 
 //
